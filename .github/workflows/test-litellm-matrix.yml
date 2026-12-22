@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     timeout-minutes: 20  # Increased from 15 to 20
     strategy:
       fail-fast: false

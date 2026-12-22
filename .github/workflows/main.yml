@@ -5,7 +5,7 @@ on:
   
 jobs:
   publish-dev-release:
-    runs-on: ubuntu-latest
+    runs-on: runtime
 
     steps:
       - name: Checkout code

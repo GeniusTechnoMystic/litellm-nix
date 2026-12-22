@@ -24,7 +24,7 @@ env:
 jobs:
   # print commit hash, tag, and release type
   print:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     steps:
       - run: |
           echo "Commit hash: ${{ github.event.inputs.commit_hash }}"
@@ -32,7 +32,7 @@ jobs:
           echo "Release type: ${{ github.event.inputs.release_type }}"
   docker-hub-deploy:
     if: github.repository == 'BerriAI/litellm'
-    runs-on: ubuntu-latest
+    runs-on: runtime
     steps:
       -
         name: Checkout
@@ -83,7 +83,7 @@ jobs:
           file: ./docker/Dockerfile.non_root
           tags: litellm/litellm-non_root:${{ github.event.inputs.tag || 'latest' }}
   build-and-push-image:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     # Sets the permissions granted to the `GITHUB_TOKEN` for the actions in this job.
     permissions:
       contents: read
@@ -129,7 +129,7 @@ jobs:
           platforms: local,linux/amd64,linux/arm64,linux/arm64/v8
   
   build-and-push-image-ee:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       contents: read
       packages: write
@@ -172,7 +172,7 @@ jobs:
           platforms: local,linux/amd64,linux/arm64,linux/arm64/v8
    
   build-and-push-image-database:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       contents: read
       packages: write
@@ -215,7 +215,7 @@ jobs:
           platforms: local,linux/amd64,linux/arm64,linux/arm64/v8
             
   build-and-push-image-non_root:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       contents: read
       packages: write
@@ -258,7 +258,7 @@ jobs:
           platforms: local,linux/amd64,linux/arm64,linux/arm64/v8
   
   build-and-push-image-spend-logs:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       contents: read
       packages: write
@@ -311,7 +311,7 @@ jobs:
   build-and-push-helm-chart:
     if: github.event.inputs.release_type  != 'dev'
     needs: [docker-hub-deploy, build-and-push-image, build-and-push-image-database]
-    runs-on: ubuntu-latest
+    runs-on: runtime
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -371,7 +371,7 @@ jobs:
     needs: [docker-hub-deploy, build-and-push-image, build-and-push-image-database]
     permissions:
       contents: write
-    runs-on: "ubuntu-latest"
+    runs-on: "runtime"
    
     steps:
       - name: Display version
