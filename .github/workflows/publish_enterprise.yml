@@ -15,7 +15,7 @@ on:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     if: github.repository == 'BerriAI/litellm'
     permissions:
       contents: write

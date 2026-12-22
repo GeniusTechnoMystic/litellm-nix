@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-server-root-path:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     timeout-minutes: 15
 
     strategy:

@@ -6,7 +6,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     timeout-minutes: 5
 
     steps:
@@ -78,7 +78,7 @@ jobs:
         poetry run python -c "from litellm import *" || (echo '🚨 import failed, this means you introduced unprotected imports! 🚨'; exit 1)
 
   secret-scan:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     timeout-minutes: 5
     permissions:
       contents: read

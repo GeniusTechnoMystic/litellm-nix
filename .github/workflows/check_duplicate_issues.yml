@@ -6,7 +6,7 @@ on:
 
 jobs:
   check-duplicate:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       issues: write
       contents: read

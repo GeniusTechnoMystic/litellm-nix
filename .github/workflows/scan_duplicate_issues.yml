@@ -15,7 +15,7 @@ on:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: runtime
     permissions:
       issues: write
       contents: read
